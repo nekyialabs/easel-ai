@@ -3,7 +3,7 @@
   "version": "0.2.0",
   "description": "Local-first, BYOK image gallery with character/style presets and an AI prompt workshop. A self-hosted replacement for Sora's 'my media' after the April 2026 shutdown.",
   "license": "Apache-2.0",
-  "author": "Codependent AI",
+  "author": "Nekyia Labs <hello@nekyialabs.com> (https://nekyialabs.com)",
   "homepage": "https://github.com/nekyialabs/easel-ai",
   "repository": {
     "type": "git",
