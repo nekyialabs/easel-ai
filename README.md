@@ -34,7 +34,7 @@
 
 - Node 20+ with [Hono](https://hono.dev/) and `@hono/node-server`
 - `better-sqlite3` for presets, tasks, variants, folders
-- OpenAI SDK for image generation (`gpt-image-1.5` / `gpt-image-2`) and Workshop chat completions
+- OpenAI SDK for image generation (`gpt-image-2.6-flare` by default) and Workshop chat completions
 - Vanilla JS + CSS frontend in `public/` — no framework, no build step
 
 ## Install
@@ -59,7 +59,7 @@ All config is via environment variables. See [`.env.example`](./.env.example) fo
 | Variable | Default | Notes |
 |---|---|---|
 | `OPENAI_API_KEY` | *(required)* | Get one at <https://platform.openai.com/api-keys>. |
-| `EASEL_IMAGE_MODEL` | `gpt-image-1.5` | Set to `gpt-image-2` for the newer model — that one **requires a verified organisation** on `platform.openai.com`. |
+| `EASEL_IMAGE_MODEL` | `gpt-image-2.6-flare` | Any OpenAI Images API model that accepts Easel's sizes and qualities, for example `gpt-image-2.6-sunburst` for more precise edits. OpenAI may require a **verified organisation** on `platform.openai.com` for these models. Check [OpenAI's deprecations page](https://developers.openai.com/api/docs/deprecations) before pinning an older one. |
 | `EASEL_TEXT_MODEL` | `gpt-5.4` | Used by the Workshop. Must support image inputs (vision) for `from-image` to work. |
 | `PORT` | `5178` | HTTP port. |
 | `EASEL_HOST` | `127.0.0.1` | Bind address. Loopback-only by default because there is no auth; set `0.0.0.0` to deliberately expose to your LAN. |
@@ -105,6 +105,7 @@ Image-gen platforms have a habit of shutting down, paywalling features, deleting
 
 ## Unreleased
 
+- **The default image model is now `gpt-image-2.6-flare`.** OpenAI retired the old default, `gpt-image-1.5`, on 1 December 2026. If your `.env` sets `EASEL_IMAGE_MODEL=gpt-image-1.5`, remove that line or change it. `gpt-image-2` is due to be retired on 10 February 2027.
 - **Media now shows only items that are not in a folder.** "Move to folder" takes an item out of Media; "No folder" puts an item back, and deleting a folder returns its non-trashed items to Media. A trashed item whose folder was deleted lands in Media when restored; if its folder still exists, restoring returns it to that folder. **On upgrade, items you had already moved into folders will no longer appear in Media** — open the folder to find them. Favourites, Trash and the folder views are unchanged.
 
 ## Contributing
